@@ -1,0 +1,71 @@
+# .bashrc
+
+# Source global definitions
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
+
+# User specific environment
+if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
+    PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+fi
+export PATH
+
+# Uncomment the following line if you don't like systemctl's auto-paging feature:
+# export SYSTEMD_PAGER=
+
+# User specific aliases and functions
+if [ -d ~/.bashrc.d ]; then
+    for rc in ~/.bashrc.d/*; do
+        if [ -f "$rc" ]; then
+            . "$rc"
+        fi
+    done
+fi
+unset rc
+
+# pnpm
+export PNPM_HOME="/home/adidabu/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+
+
+# opencode
+export PATH=/home/adidabu/.opencode/bin:$PATH
+export EDITOR="code --wait"
+
+# opencode wrapper - auto-attach to existing server
+opencode() {
+    local SERVER_URL="http://localhost:4096"
+    local USERNAME_FILE="/etc/opencode/oc_user"
+    local PASSWORD_FILE="/etc/opencode/oc_pass"
+    local WORKSPACE_ROOT="/home/adidabu/work/medex/medicalexperts"
+    
+    # Check if server is running
+    if curl -s -o /dev/null -w "%{http_code}" "$SERVER_URL/global/health" 2>/dev/null | grep -qE "200|401"; then
+        # If no args or --port (VSCode), attach to existing server
+        if [[ "$#" -eq 0 ]] || [[ "$*" == *"--port"* ]]; then
+            export OPENCODE_SERVER_USERNAME=$(tr -d '\n' < "$USERNAME_FILE" 2>/dev/null)
+            export OPENCODE_SERVER_PASSWORD=$(tr -d '\n' < "$PASSWORD_FILE" 2>/dev/null)
+            
+            # If we're in a subdirectory of workspace, use --dir to set the root
+            if [[ "$PWD" == "$WORKSPACE_ROOT"/* ]]; then
+                command opencode attach "$SERVER_URL" --dir "$WORKSPACE_ROOT"
+            else
+                command opencode attach "$SERVER_URL"
+            fi
+            return
+        fi
+    fi
+    
+    # Otherwise run original command
+    command opencode "$@"
+}

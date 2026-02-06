@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Fix Monitor Setup
+Exec=/home/adidabu/reset_tv.sh
+X-GNOME-Autostart-enabled=true
+Icon=display-symbolic
+Terminal=false
+Comment=Disables the TV on login

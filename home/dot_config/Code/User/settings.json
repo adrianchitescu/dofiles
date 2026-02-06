@@ -1,0 +1,37 @@
+{
+    "terminal.integrated.profiles.linux": {
+        "bash": {
+            "path": "bash",
+            "args": ["-l"]
+        }
+    },
+    "terminal.integrated.defaultProfile.linux": "bash",
+    "files.watcherExclude": {
+        "**/.git/objects/**": true,
+        "**/.git/subtree-cache/**": true,
+        "**/node_modules/*/**": true,
+        "**/.hg/store/**": true
+    },
+    "git.autorefresh": false,
+    "github.copilot.enable": {
+        "javascript": true,
+        "vue": true,
+        "json": true,
+        "shellscript": true,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false
+    },
+    "search.searchOnType": true,
+    "search.followSymlinks": false,
+    "search.collapseResults": "auto",
+    "search.maxResults": 2000,
+    "continue.enableTabAutocomplete": true,
+    "vue.server.hybridMode": false,
+    "typescript.disableAutomaticTypeAcquisition": true,
+    "agent.agent.enable": true,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "claudeCode.useTerminal": true,
+    "claudeCode.preferredLocation": "panel",
+    "update.showReleaseNotes": false
+}

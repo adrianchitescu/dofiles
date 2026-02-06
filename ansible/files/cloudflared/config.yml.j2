@@ -1,0 +1,23 @@
+tunnel: {{ tunnel_id | default('0df34351-d30d-460b-8607-82391f26e5bf') }}
+credentials-file: /etc/cloudflared/credentials.json
+
+ingress:
+  # 1. SSH Service (for VS Code)
+  - hostname: ssh.chitescu.ro
+    service: ssh://localhost:22
+
+  # 2. Frontend App
+  - hostname: frontend.chitescu.ro
+    service: http://localhost:8081
+
+  - hostname: open.chitescu.ro
+    service: http://localhost:4096
+
+  - hostname: mongo.chitescu.ro
+    service: tcp://localhost:27017
+
+  - hostname: mongodev.chitescu.ro
+    service: tcp://localhost:27018
+
+  # Catch-all rule (Required)
+  - service: http_status:404

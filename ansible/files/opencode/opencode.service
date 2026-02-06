@@ -1,0 +1,21 @@
+[Unit]
+Description=OpenCode Server
+After=network.target
+
+[Service]
+User=adidabu
+Group=adidabu
+
+LoadCredential=oc_username:/etc/opencode/oc_user
+
+WorkingDirectory=/home/adidabu/work/medex/medicalexperts
+
+ExecStart=/bin/sh -c '\
+  P=$(cat $CREDENTIALS_DIRECTORY/oc_password); \
+  OPENCODE_SERVER_PASSWORD=$P \
+  exec  /usr/local/bin/opencode serve --hostname 0.0.0.0'
+
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
